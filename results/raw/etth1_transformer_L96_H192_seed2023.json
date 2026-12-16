@@ -1,0 +1,105 @@
+{
+  "run_id": "etth1_transformer_L96_H192_seed2023",
+  "config": {
+    "experiment_name": "etth1_h192",
+    "dataset": {
+      "name": "ETTh1",
+      "csv_path": "data/raw/ETTh1.csv",
+      "split_protocol": "etth",
+      "target": "OT",
+      "freq": "h",
+      "scale": true,
+      "use_time_features": true,
+      "seq_len": 96,
+      "pred_len": 192,
+      "input_noise_std": 0.0
+    },
+    "model": {
+      "name": "transformer",
+      "d_model": 256,
+      "d_ff": 256,
+      "n_heads": 8,
+      "e_layers": 2,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "use_norm": true,
+      "ablation_mode": "none",
+      "moving_avg": 25
+    },
+    "training": {
+      "seed": 2023,
+      "epochs": 10,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "patience": 3,
+      "lradj": "type1",
+      "num_workers": 0
+    },
+    "output": {
+      "results_dir": "results/raw",
+      "checkpoint_dir": "artifacts/checkpoints"
+    }
+  },
+  "env_info": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.9",
+    "torch_version": "2.14.1+cu126",
+    "cuda_version": "12.6",
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "git_commit": "8c674d2"
+  },
+  "split_sizes": {
+    "train_windows": 8353,
+    "val_windows": 2689,
+    "test_windows": 2689
+  },
+  "num_variates": 7,
+  "num_parameters": 815815,
+  "best_val_mse": 1.4885124976368984,
+  "test_metrics": {
+    "mse": 1.018680206549958,
+    "mae": 0.7949703122493212,
+    "rmse": 1.0092968872189976
+  },
+  "efficiency": {
+    "train_seconds": 12.619261100000585,
+    "inference_seconds": 0.24058660000082455,
+    "mean_ms_per_iter": 10.708147222221774,
+    "peak_memory_mb": 127.80322265625
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.0001,
+      "train_mse": 0.6260433818188663,
+      "val_mse": 1.4885124976368984,
+      "val_mae": 0.8811370694974705,
+      "ms_per_iter": 11.266855172413123
+    },
+    {
+      "epoch": 2,
+      "lr": 5e-05,
+      "train_mse": 0.5046327848315696,
+      "val_mse": 1.5610608511071788,
+      "val_mae": 0.9002672577314207,
+      "ms_per_iter": 10.522548658997156
+    },
+    {
+      "epoch": 3,
+      "lr": 2.5e-05,
+      "train_mse": 0.4927629397975074,
+      "val_mse": 1.5640948035922764,
+      "val_mae": 0.9068424380855572,
+      "ms_per_iter": 10.556283141765954
+    },
+    {
+      "epoch": 4,
+      "lr": 1.25e-05,
+      "train_mse": 0.48501570037498326,
+      "val_mse": 1.5766848405677398,
+      "val_mae": 0.9089704406640998,
+      "ms_per_iter": 10.486901915710858
+    }
+  ]
+}
