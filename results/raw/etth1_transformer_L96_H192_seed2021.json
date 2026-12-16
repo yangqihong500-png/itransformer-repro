@@ -1,0 +1,145 @@
+{
+  "run_id": "etth1_transformer_L96_H192_seed2021",
+  "config": {
+    "experiment_name": "etth1_h192",
+    "dataset": {
+      "name": "ETTh1",
+      "csv_path": "data/raw/ETTh1.csv",
+      "split_protocol": "etth",
+      "target": "OT",
+      "freq": "h",
+      "scale": true,
+      "use_time_features": true,
+      "seq_len": 96,
+      "pred_len": 192,
+      "input_noise_std": 0.0
+    },
+    "model": {
+      "name": "transformer",
+      "d_model": 256,
+      "d_ff": 256,
+      "n_heads": 8,
+      "e_layers": 2,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "use_norm": true,
+      "ablation_mode": "none",
+      "moving_avg": 25
+    },
+    "training": {
+      "seed": 2021,
+      "epochs": 10,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "patience": 3,
+      "lradj": "type1",
+      "num_workers": 0
+    },
+    "output": {
+      "results_dir": "results/raw",
+      "checkpoint_dir": "artifacts/checkpoints"
+    }
+  },
+  "env_info": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.9",
+    "torch_version": "2.14.1+cu126",
+    "cuda_version": "12.6",
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "git_commit": "8c674d2"
+  },
+  "split_sizes": {
+    "train_windows": 8353,
+    "val_windows": 2689,
+    "test_windows": 2689
+  },
+  "num_variates": 7,
+  "num_parameters": 815815,
+  "best_val_mse": 1.3324282169937873,
+  "test_metrics": {
+    "mse": 1.0552940122192762,
+    "mae": 0.8377744058121703,
+    "rmse": 1.0272750421475625
+  },
+  "efficiency": {
+    "train_seconds": 28.094648100000995,
+    "inference_seconds": 0.23535030000130064,
+    "mean_ms_per_iter": 10.578487867177925,
+    "peak_memory_mb": 127.80322265625
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.0001,
+      "train_mse": 0.6362746167228597,
+      "val_mse": 1.3931396547190933,
+      "val_mae": 0.8511279137421464,
+      "ms_per_iter": 11.255259386977611
+    },
+    {
+      "epoch": 2,
+      "lr": 5e-05,
+      "train_mse": 0.47958169415079316,
+      "val_mse": 1.3744261237983244,
+      "val_mae": 0.8382090577750745,
+      "ms_per_iter": 10.57080191570432
+    },
+    {
+      "epoch": 3,
+      "lr": 2.5e-05,
+      "train_mse": 0.4322352201545832,
+      "val_mse": 1.3363133087347328,
+      "val_mae": 0.8208047506511387,
+      "ms_per_iter": 10.528222605365766
+    },
+    {
+      "epoch": 4,
+      "lr": 1.25e-05,
+      "train_mse": 0.4099323411554212,
+      "val_mse": 1.336187717255086,
+      "val_mae": 0.8180162662692839,
+      "ms_per_iter": 10.406631800760389
+    },
+    {
+      "epoch": 5,
+      "lr": 6.25e-06,
+      "train_mse": 0.4005671866323756,
+      "val_mse": 1.3421176921210012,
+      "val_mae": 0.8192557099200253,
+      "ms_per_iter": 10.486935632184823
+    },
+    {
+      "epoch": 6,
+      "lr": 3.125e-06,
+      "train_mse": 0.3962792387638969,
+      "val_mse": 1.3324282169937873,
+      "val_mae": 0.8155814010144699,
+      "ms_per_iter": 10.493619923373197
+    },
+    {
+      "epoch": 7,
+      "lr": 1.5625e-06,
+      "train_mse": 0.3942154201739593,
+      "val_mse": 1.3394580814073838,
+      "val_mae": 0.8170766369845889,
+      "ms_per_iter": 10.442944061302894
+    },
+    {
+      "epoch": 8,
+      "lr": 7.8125e-07,
+      "train_mse": 0.393354379468494,
+      "val_mse": 1.3336089306882986,
+      "val_mae": 0.8156866605251085,
+      "ms_per_iter": 10.533154406134582
+    },
+    {
+      "epoch": 9,
+      "lr": 3.90625e-07,
+      "train_mse": 0.3928889064724875,
+      "val_mse": 1.3336141598361442,
+      "val_mae": 0.8157459886751997,
+      "ms_per_iter": 10.488821072797752
+    }
+  ]
+}
