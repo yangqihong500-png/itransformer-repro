@@ -19,7 +19,7 @@
 
 | 编号 | 待检验主张 | 原文证据 | 本项目实验 | 事先判定标准 | 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **C1** | 倒置维度使 iTransformer 在多变量预测上大幅优于原生 Transformer，且在 21 变量 Weather 上优于 DLinear | Table 1, Table 8, Table 10 | E2 + E3（ETTh1 & Weather, $H \in \{96, 192\}$, 3 种子） | Weather 上 iTransformer 均值 MSE 显著低于 Transformer 与 DLinear（误差条无重叠或相对降幅 > 5%）；核验 ETTh1 低维适用边界 | 未开始 |
+| **C1** | 倒置维度使 iTransformer 在多变量预测上大幅优于原生 Transformer，且在 21 变量 Weather 上优于 DLinear | Table 1, Table 8, Table 10 | E2 + E3（ETTh1 & Weather, $H \in \{96, 192\}$, 3 种子，共 36 次运行） | Weather 上 iTransformer 均值 MSE 显著低于 Transformer 与 DLinear（误差条无重叠或相对降幅 > 5%）；核验 ETTh1 低维适用边界 | **支持 ✅** |
 | **C2** | 随着历史回看窗口 $T$ 增大，iTransformer 误差稳定下降，而原生 Transformer 易停滞或退化 | Figure 6 | E4-1（Weather, $H=96, T \in \{48, 96, 192\}$） | iTransformer 在 $T=192$ 时 MSE 低于 $T=48$，呈单调或稳定下降趋势 | 未开始 |
 | **C3** | 移除变量维 Attention、FFN 或实例归一化均会导致性能下降，且 Weather 上 iTransformer 耗时与显存优于原生 Transformer | Table 3, Table 6, Figure 10 | E4-2（消融 + 同硬件效率统计） | `none` 优于关键消融变体；单步耗时显著低于原生 Transformer | 未开始 |
 | **C4** | （可选扩展）在测试输入注入高斯噪声（$\sigma \in \{0.0, 0.1, 0.2, 0.4\}$）时，比较 iTransformer 与 DLinear 的抗噪稳定性 | 扩展研究问题 | E5（Weather, $H=96$, 3 种子） | 比较不同噪声水平下的绝对 MSE 与相对误差增幅，诚实报告正/负结果 | 未开始 |
