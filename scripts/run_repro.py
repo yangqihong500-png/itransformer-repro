@@ -153,7 +153,9 @@ def build_commands(stage: str) -> list[list[str]]:
 
 def main() -> None:
     """命令行入口：支持分阶段执行或预览复现命令。"""
-    parser = argparse.ArgumentParser(description="一键运行或预览 iTransformer 复现实验流程。")
+    parser = argparse.ArgumentParser(
+        description="一键运行或预览 iTransformer 复现实验流程。"
+    )
     parser.add_argument(
         "--stage",
         choices=[
