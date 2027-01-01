@@ -34,5 +34,5 @@ results/raw/<run_id>.json  ──► scripts/make_figures.py ──► results/f
 ## 与官方仓库的主要工程改造
 
 1. **模块化包结构**：将原仓库根目录散装脚本按 `src/` 布局拆分为配置、数据、模型、指标、训练与 CLI 六个独立模块。
-2. **可测试性与防泄漏核验**：新增 `tests/unit/` 与 `tests/integration/`，自动验证官方切分边界、训练期唯一拟合标准化、张量形状与 1-epoch 端到端闭环。
+2. **可测试性与防泄漏核验**：新增 `tests/unit/` 与 `tests/integration/`，自动验证官方切分边界、训练期唯一拟合标准化、张量形状与 1-epoch 端到端测试。
 3. **可审计结果输出**：自动记录 Git commit、环境版本、参数量、训练/推理耗时、峰值显存与每轮曲线到原始 JSON。

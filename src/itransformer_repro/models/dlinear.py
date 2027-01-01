@@ -56,7 +56,7 @@ class DLinearForecaster(nn.Module):
         self.linear_seasonal = nn.Linear(seq_len, pred_len)
         self.linear_trend = nn.Linear(seq_len, pred_len)
 
-        # 按原论文将线性权重初始化为 1/seq_len（相当于从等权平均出发学习）
+        # 按原论文将线性权重初始化为 1/seq_len
         init_val = 1.0 / seq_len
         nn.init.constant_(self.linear_seasonal.weight, init_val)
         nn.init.constant_(self.linear_trend.weight, init_val)

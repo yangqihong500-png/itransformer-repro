@@ -23,7 +23,7 @@ MODEL_STYLES: dict[str, tuple[str, str]] = {
 
 
 def load_raw_results(raw_dir: Path) -> list[dict[str, Any]]:
-    """读取 results/raw 目录下所有原始实验 JSON，禁止人工篡改数字。"""
+    """读取 results/raw 目录下所有原始实验 JSON 记录。"""
     records: list[dict[str, Any]] = []
     for path in sorted(raw_dir.glob("*.json")):
         records.append(json.loads(path.read_text(encoding="utf-8")))
