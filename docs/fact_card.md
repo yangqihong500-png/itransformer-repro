@@ -19,10 +19,10 @@
 
 | 编号 | 待检验主张 | 原文证据 | 本项目实验 | 事先判定标准 | 最终状态 |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **C1** | 倒置维度使 iTransformer 在多变量预测上大幅优于原生 Transformer，且在 21 变量 Weather 上显著优于 DLinear | Table 1, Table 8, Table 10 | E2 + E3（ETTh1 & Weather, $H \in \{96, 192\}$, 3 种子，共 36 次运行） | Weather 上 iTransformer 均值 MSE 显著低于 Transformer 与 DLinear（误差条无重叠、相对降幅 > 5%）；核验 ETTh1 低维适用边界 | **支持 ✅** |
-| **C2** | 随着历史回看窗口 $T$ 增大，iTransformer 既避免计算爆炸又能持续提升精度 | Figure 6 | E4-1（ETTh1, $H=96, T \in \{48, 96, 192\}$, 3 种子） | 耗时/显存是否显著低于原生 Transformer；$T=192$ 时 MSE 是否单调低于 $T=48, 96$ | **部分支持 ⚠️**<br>*(计算复杂度完全支持；小样本 ETTh1 精度在 $T=96$ 饱和)* |
-| **C3** | 移除变量维 Attention、FFN 或实例归一化均会导致性能下降，且同硬件效率优于原生 Transformer | Table 3, Table 6, Figure 10 | E4-2（ETTh1 消融 + ETTh1/Weather 效率对比，3 种子） | `none` 是否全面优于消融变体；耗时/显存是否显著低于原生 Transformer | **部分支持 ⚠️**<br>*(效率与 `use_norm`/FFN 贡献显著；低维 7 变量下 `no_attention` 反略优)* |
-| **C4** | （E5 可选扩展）在测试输入注入高斯噪声（$\sigma \in \{0.0, 0.1, 0.2, 0.4\}$）时，比较 iTransformer 与 DLinear 的抗噪稳定性 | 扩展研究问题 | E5（ETTh1, $L=96, H=96$, 3 种子，共 18 次新增运行） | 比较不同噪声水平下的绝对 MSE 与相对误差增幅，定位性能交叉边界 | **已完成并发现交叉边界 ✅**<br>*($\sigma \le 0.2$ iTransformer 优；$\sigma = 0.4$ DLinear 反超)* |
+| **C1** | 倒置维度使 iTransformer 在多变量预测上大幅优于原生 Transformer，且在 21 变量 Weather 上显著优于 DLinear | Table 1, Table 8, Table 10 | E2 + E3（ETTh1 & Weather, $H \in \{96, 192\}$, 3 种子，共 36 次运行） | Weather 上 iTransformer 均值 MSE 显著低于 Transformer 与 DLinear（误差条无重叠、相对降幅 > 5%）；核验 ETTh1 低维适用边界 | **支持** |
+| **C2** | 随着历史回看窗口 $T$ 增大，iTransformer 既避免计算爆炸又能持续提升精度 | Figure 6 | E4-1（ETTh1, $H=96, T \in \{48, 96, 192\}$, 3 种子） | 耗时/显存是否显著低于原生 Transformer；$T=192$ 时 MSE 是否单调低于 $T=48, 96$ | **部分支持**<br>*(计算复杂度完全支持；小样本 ETTh1 精度在 $T=96$ 饱和)* |
+| **C3** | 移除变量维 Attention、FFN 或实例归一化均会导致性能下降，且同硬件效率优于原生 Transformer | Table 3, Table 6, Figure 10 | E4-2（ETTh1 消融 + ETTh1/Weather 效率对比，3 种子） | `none` 是否全面优于消融变体；耗时/显存是否显著低于原生 Transformer | **部分支持**<br>*(效率与 `use_norm`/FFN 贡献显著；低维 7 变量下 `no_attention` 反略优)* |
+| **C4** | （E5 可选扩展）在测试输入注入高斯噪声（$\sigma \in \{0.0, 0.1, 0.2, 0.4\}$）时，比较 iTransformer 与 DLinear 的抗噪稳定性 | 扩展研究问题 | E5（ETTh1, $L=96, H=96$, 3 种子，共 18 次新增运行） | 比较不同噪声水平下的绝对 MSE 与相对误差增幅，定位性能交叉边界 | **已完成并发现交叉边界**<br>*($\sigma \le 0.2$ iTransformer 优；$\sigma = 0.4$ DLinear 反超)* |
 
 ---
 

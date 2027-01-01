@@ -156,19 +156,19 @@ class ITransformerForecaster(nn.Module):
             means = None
             stdev = None
 
-        # 第一步（维度倒置）：(B, T, N) -> (B, N, T)，变量变为 Token 维度
+        # 维度倒置：(B, T, N) -> (B, N, T)
         tokens = x.permute(0, 2, 1)
         if self.use_time_features and x_mark_enc is not None:
             # 将时间戳特征作为额外协变量词元拼接，辅助变量间注意力交互
             tokens = torch.cat([tokens, x_mark_enc.permute(0, 2, 1)], dim=1)
 
-        # 第二步（词元嵌入与编码）：(B, N', T) -> (B, N', D)
+        # 变量词元嵌入与编码：(B, N', T) -> (B, N', D)
         hidden = self.embed_dropout(self.value_embedding(tokens))
         for layer in self.layers:
             hidden = layer(hidden)
         hidden = self.final_norm(hidden)
 
-        # 第三步（投影并转置还原）：只保留前 num_variates 个真实变量的预测
+        # 线性投影并还原维度，仅保留前 num_variates 个目标变量
         out = self.projector(hidden).permute(0, 2, 1)[:, :, :num_variates]
 
         if means is not None and stdev is not None:

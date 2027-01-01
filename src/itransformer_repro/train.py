@@ -243,7 +243,7 @@ def run_experiment(
         if val_loss < best_val_loss:
             best_val_loss = val_loss
             patience_counter = 0
-            # 仅依据验证集 MSE 保存最佳权重，测试集绝不参与早停和模型选择
+            # 仅依据验证集 MSE 保存最佳权重
             torch.save(
                 {
                     "model_state_dict": model.state_dict(),
@@ -276,7 +276,7 @@ def run_experiment(
         else 0.0
     )
 
-    # 加载验证集最佳权重，在测试集上完成唯一一次无偏最终评测
+    # 加载验证集最佳权重并在测试集上评测
     best_ckpt = torch.load(checkpoint_path, map_location=device, weights_only=False)
     model.load_state_dict(best_ckpt["model_state_dict"])
     test_metrics, inference_seconds = evaluate_loader(model, bundle.test_loader, device)

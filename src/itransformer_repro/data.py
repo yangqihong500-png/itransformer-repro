@@ -232,7 +232,7 @@ def load_and_prepare_data(
     bounds = compute_split_boundaries(len(df_raw), seq_len, split_protocol)
     scaler: StandardScaler | None = None
     if scale:
-        # 红线防泄漏：StandardScaler 只能用训练集区间拟合，再用同一参数变换全序列
+        # 仅在训练集上拟合 StandardScaler，再用同一参数变换全序列，避免数据泄漏
         scaler = StandardScaler()
         train_start, train_end = bounds.train
         scaler.fit(values[train_start:train_end])
